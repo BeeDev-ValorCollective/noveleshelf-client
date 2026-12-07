@@ -91,6 +91,7 @@ User Management, Author Requests and Book Approvals share `components/AdminCompo
 
 ## Notes for developers
 
+- Favicon / apple-touch-icon: `src/assets/images/favicon.png` (256×256 teal-frame app icon), linked in `index.html`. Don't swap `src/assets/images/shelf.png` for it — that file is also the header logo in `Header.jsx`.
 - Header navigation uses anchor `href` tags rather than React Router's `navigate` for Login/Signup/Dashboard/Logout — established pattern, not an oversight.
 - `ENDPOINTS` in `utils/api.js` mixes static string paths and function entries for dynamic segments (e.g. `bookDetail: (id) => \`books/author/books/${id}/\``) — follow this pattern when adding new endpoints rather than inlining URL strings in components.
 - See `noveleshelf-server`'s README for the full current list of backend endpoints this client can call — `ENDPOINTS` should be kept in sync with it, but isn't automatically generated from it, so check both when adding a new feature.
