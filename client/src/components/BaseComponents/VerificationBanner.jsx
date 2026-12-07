@@ -31,7 +31,10 @@ export default function VerificationBanner() {
             } catch {
                 // silent fail
             }
-        }, 5000)
+        // Every 30s (was 5s): each /me/ call bumps the day's 'login'
+        // DailyActivity count, so a fast poll inflated stats for anyone who
+        // left a tab open while unverified.
+        }, 30000)
 
         return () => clearInterval(interval)
     }, [isAuthenticated, user, accessToken])

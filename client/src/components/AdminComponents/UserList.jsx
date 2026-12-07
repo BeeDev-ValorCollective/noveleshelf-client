@@ -13,7 +13,15 @@ const ROLE_OPTIONS = [
     { value: 'admin', label: 'Admins' },
 ]
 
-export default function UserList({ users, isLoading, selectedUser, onSelect, search, onSearch, roleFilter, onRoleFilter, order, onOrder, pageSize, onPageSize, page, totalPages, onPageChange }) {
+// Maps to is_verified / reactivation_requested on admin/users/list/.
+const STATUS_OPTIONS = [
+    { value: '', label: 'Any verification' },
+    { value: 'verified', label: 'Verified' },
+    { value: 'unverified', label: 'Not verified' },
+    { value: 'reactivation', label: 'Reactivation requested' },
+]
+
+export default function UserList({ users, isLoading, selectedUser, onSelect, search, onSearch, roleFilter, onRoleFilter, statusFilter = '', onStatusFilter, order, onOrder, pageSize, onPageSize, page, totalPages, onPageChange }) {
     return (
         <div className='admin-list'>
             <div className='admin-filters'>
@@ -32,6 +40,17 @@ export default function UserList({ users, isLoading, selectedUser, onSelect, sea
                 >
                     {ROLE_OPTIONS.map(r => (
                         <option key={r.value} value={r.value}>{r.label}</option>
+                    ))}
+                </Select>
+                <Select
+                    variant="status"
+                    className='bff-select'
+                    aria-label='Verification status'
+                    value={statusFilter}
+                    onChange={(e) => { onStatusFilter(e.target.value); onPageChange(1) }}
+                >
+                    {STATUS_OPTIONS.map(s => (
+                        <option key={s.value} value={s.value}>{s.label}</option>
                     ))}
                 </Select>
                 <AdminListControls

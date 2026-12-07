@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import useAuthStore from '../../store/authStore'
 import { DB_API, ENDPOINTS } from '../../utils/api'
 import UserList from '../../components/AdminComponents/UserList'
@@ -10,6 +10,7 @@ import '../../components/AdminComponents/adminComponents.css'
 
 export default function AdminUserManagement() {
     const navigate = useNavigate()
+    const [searchParams] = useSearchParams()
     const accessToken = useAuthStore((state) => state.accessToken)
     const currentUser = useAuthStore((state) => state.user)
 
@@ -21,6 +22,11 @@ export default function AdminUserManagement() {
     const [search, setSearch] = useState('')
     const [debouncedSearch, setDebouncedSearch] = useState('')
     const [roleFilter, setRoleFilter] = useState('')
+    // '' | 'verified' | 'unverified' | 'reactivation' -- the dashboard's
+    // Reactivation Requests "View All" opens this page with ?filter=reactivation.
+    const [statusFilter, setStatusFilter] = useState(
+        searchParams.get('filter') === 'reactivation' ? 'reactivation' : ''
+    )
     const [order, setOrder] = useState('newest')
     const [pageSize, setPageSize] = useState(ADMIN_DEFAULT_PAGE_SIZE)
     const [page, setPage] = useState(1)
@@ -43,6 +49,9 @@ export default function AdminUserManagement() {
             const params = new URLSearchParams({ page, page_size: pageSize, order })
             if (roleFilter) params.append('role', roleFilter)
             if (debouncedSearch) params.append('search', debouncedSearch)
+            if (statusFilter === 'verified') params.append('is_verified', 'true')
+            if (statusFilter === 'unverified') params.append('is_verified', 'false')
+            if (statusFilter === 'reactivation') params.append('reactivation_requested', 'true')
             const res = await fetch(`${DB_API}${ENDPOINTS.adminListUsers}?${params}`, {
                 headers: { Authorization: `Bearer ${accessToken}` },
                 signal,
@@ -68,7 +77,7 @@ export default function AdminUserManagement() {
         const controller = new AbortController()
         fetchUsers(controller.signal)
         return () => controller.abort()
-    }, [accessToken, roleFilter, order, pageSize, debouncedSearch, page])
+    }, [accessToken, roleFilter, statusFilter, order, pageSize, debouncedSearch, page])
 
     const handleUserUpdated = (updatedUser) => {
         setUsers(prev => prev.map(u => u.id === updatedUser.id ? updatedUser : u))
@@ -101,6 +110,8 @@ export default function AdminUserManagement() {
                     onSearch={setSearch}
                     roleFilter={roleFilter}
                     onRoleFilter={setRoleFilter}
+                    statusFilter={statusFilter}
+                    onStatusFilter={setStatusFilter}
                     order={order}
                     onOrder={setOrder}
                     pageSize={pageSize}

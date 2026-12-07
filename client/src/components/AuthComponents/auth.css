@@ -158,3 +158,39 @@
   opacity: 0.7;
   cursor: not-allowed;
 }
+/* Inline messages on auth forms (reset password, new password) */
+.auth-message {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.auth-message.error {
+  color: #dd7a7a;
+}
+
+.auth-message.success {
+  color: #68b9b9;
+}
+
+/* Request reactivation form on Login (deactivated, unverified accounts) */
+.reactivation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.reactivation-form input,
+.reactivation-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}

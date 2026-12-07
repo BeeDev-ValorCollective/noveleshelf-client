@@ -79,12 +79,24 @@ Log in to iFast.
 - **Startup (`hooks/useUser.js`):** with an access token, calls `/me/`; a 401 drops the access token so the refresh branch runs instead of logging out. With only a refresh token, calls `refreshSession()`, then the effect re-runs and fetches `/me/` once. A network error during that startup refresh still logs the user out.
 - **Expo → Vite handoff (`utils/authHandoff.js`, `hooks/useAuthHandoffListener.js`):** Expo sends `?handoff=<token>&role=<currentRole>`. `receiveFromExpo` logs the user in (default role), then switches to `role` if the user has that profile. Both params are stripped from the URL afterward.
 - **Purchase Quills** (`/purchase-quills`) is open to any logged-in role — quills go to the user's wallet, not a role profile.
+- **Forgot password:** `/reset-password` (`ResetPassword.jsx`) sends the email to `auth/forgot-password/`. The emailed link is `/reset-password?token=…`, which renders `NewPassword.jsx` (also reachable at `/new-password/:token`); it posts `token`, `new_password`, `confirm_password` to `auth/reset-password/` and shows the server's errors (mismatch, < 8 chars, invalid/expired link → "Request a new reset link"). The Expo app's "Forgot password?" opens this page.
+
+## Email verification
+
+Unverified users can browse, shelve books and follow authors; reading chapters and earning/spending currency need a verified email (server returns 403 `verification_required`).
+
+- **Banner:** `components/BaseComponents/VerificationBanner.jsx` shows on every page while unverified, with Resend (`auth/resend-verification/`). It re-checks `/me/` every 30s — not faster, since each `/me/` call bumps the day's `login` `DailyActivity` count.
+- **Messages:** `utils/verification.js` → `verificationRequiredMessage(data)` turns a `verification_required` response into the server's message + "resend from the banner". Used by Purchase Quills, Redeem Promo and the dashboard promo box (the server puts this message in `detail`, not `error`).
+- **Held rewards:** reader `StatsBar.jsx` shows "N Black Ink waiting — verify your email to claim it" from `pending_login_reward` (paid out on verification).
+- **Deactivated accounts:** after the 7-day grace period the cron deactivates unverified users. Login gets `code: "unverified_deactivated"`, and `Login.jsx` offers "Request reactivation" (`components/AuthComponents/ReactivationRequest.jsx`: email + optional note → `auth/request-reactivation/`), which notifies all admins.
+- **Admin side:** the admin dashboard's **Reactivation Requests** panel (`ReactivationRequestsPanel.jsx`) lists pending requests (email, date, note) with **Reactivate & send verification** (`admin/users/reactivate-and-verify/`: reactivates, restarts the 7-day grace period, sends a new email). "View All" opens User Management with `?filter=reactivation`.
 
 ## Admin lists
 
 User Management, Author Requests and Book Approvals share `components/AdminComponents/AdminListControls.jsx` (Sort + "Show N" selects; options in `utils/adminList.js`). They map to the server's `order` (`newest`, `oldest`, `az`, `za`) and `page_size` (10/25/50/100, default 25 here) params, and changing either returns to page 1.
 
 - User Management search runs on the server (`search` param, debounced ~300ms, previous request aborted). The list stays mounted while loading so the search box keeps focus.
+- User Management also filters by verification (Any / Verified / Not verified / Reactivation requested → `is_verified`, `reactivation_requested`). The user details panel has an **Account** section (Active/Deactivated, reactivation date + note) with state-dependent buttons: Reactivate & send verification (deactivated + unverified), Resend verification email (active + unverified), Reactivate account (deactivated + verified), Deactivate account (active). Results are applied locally because `refreshUser` only re-reads page 1.
 - The Gift Ink panel searches users the same way (25 results, A–Z) and keeps the selected recipient even if a new search no longer includes them.
 
 ---

@@ -151,6 +151,40 @@ export default function UserDetail({ user, accessToken, isSuperAdmin, onUpdated,
         }
     }
 
+    // ─── Account status actions ───
+    // Each posts { user_id } to an admin endpoint. Results are applied locally
+    // (refreshUser only checks page 1 of the list, so it can miss this user).
+    const handleAccountAction = async (endpoint, confirmText, applyLocally) => {
+        if (confirmText && !window.confirm(confirmText)) return
+
+        setIsWorking(true)
+        setError(null)
+        setSuccess(null)
+        try {
+            const res = await fetch(`${DB_API}${endpoint}`, {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ user_id: user.id }),
+            })
+            const data = await res.json().catch(() => ({}))
+            if (res.ok) {
+                setSuccess(data.message || 'Done.')
+                onUpdated(data.user || { ...user, ...applyLocally })
+            } else {
+                setError(data.error || 'Could not complete that action.')
+            }
+        } catch {
+            setError('Unable to connect. Please try again.')
+        } finally {
+            setIsWorking(false)
+        }
+    }
+
+    const isActive = user.is_active !== false
+
     const hasPaidAuthor = !!user.author_profile
     const hasFreeAuthor = !!user.free_author_profile
     const hasModerator = !!user.moderator_profile
@@ -174,6 +208,78 @@ export default function UserDetail({ user, accessToken, isSuperAdmin, onUpdated,
 
             {error && <p className='form-error'>{error}</p>}
             {success && <p className='form-success'>{success}</p>}
+
+            {/* ─── Account ─── */}
+            <div className='request-detail-section'>
+                <label className='bff-label'>Account</label>
+                <p className='request-detail-date'>
+                    Status: {isActive ? 'Active' : 'Deactivated'}
+                    {user.reactivation_requested_at && (
+                        <> · Reactivation requested {new Date(user.reactivation_requested_at).toLocaleDateString()}</>
+                    )}
+                </p>
+                {user.reactivation_note && (
+                    <p className='request-detail-date'>Note from user: {user.reactivation_note}</p>
+                )}
+                <div className='book-approval-actions' style={{ marginTop: '8px' }}>
+                    {!isActive && !user.is_verified && (
+                        <Button
+                            variant='primary'
+                            size='sm'
+                            disabled={isWorking}
+                            onClick={() => handleAccountAction(
+                                ENDPOINTS.adminReactivateAndVerify,
+                                `Reactivate ${user.email} and send a new verification email?`,
+                                { is_active: true, reactivation_requested_at: null, reactivation_note: '' }
+                            )}
+                        >
+                            Reactivate & send verification
+                        </Button>
+                    )}
+                    {isActive && !user.is_verified && (
+                        <Button
+                            variant='secondary'
+                            size='sm'
+                            disabled={isWorking}
+                            onClick={() => handleAccountAction(
+                                ENDPOINTS.adminResendVerification,
+                                null,
+                                {}
+                            )}
+                        >
+                            Resend verification email
+                        </Button>
+                    )}
+                    {!isActive && user.is_verified && (
+                        <Button
+                            variant='secondary'
+                            size='sm'
+                            disabled={isWorking}
+                            onClick={() => handleAccountAction(
+                                ENDPOINTS.adminReactivateUser,
+                                `Reactivate ${user.email}?`,
+                                { is_active: true }
+                            )}
+                        >
+                            Reactivate account
+                        </Button>
+                    )}
+                    {isActive && (
+                        <Button
+                            variant='secondary'
+                            size='sm'
+                            disabled={isWorking}
+                            onClick={() => handleAccountAction(
+                                ENDPOINTS.adminDeactivateUser,
+                                `Deactivate ${user.email}? They won't be able to log in.`,
+                                { is_active: false }
+                            )}
+                        >
+                            Deactivate account
+                        </Button>
+                    )}
+                </div>
+            </div>
 
             {/* ─── Role Upgrades ─── */}
             <div className='request-detail-section'>

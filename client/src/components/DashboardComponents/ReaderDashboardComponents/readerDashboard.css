@@ -855,3 +855,13 @@ form input {
         height: 140px;
     }
 }
+/* Held daily login reward (unverified email) */
+.reader-pending-reward {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border: 1px solid #68b9b9;
+    border-radius: 10px;
+    color: #68b9b9;
+    font-size: 0.9rem;
+    text-align: center;
+}

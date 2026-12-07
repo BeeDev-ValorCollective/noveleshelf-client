@@ -10,6 +10,7 @@ import InputField from "../../components/AuthComponents/InputField";
 import PrimaryButton from "../../components/AuthComponents/PrimaryButton";
 import Button from "../../components/ui/Button";
 import useModalAuth from "../../hooks/useModalAuth";
+import ReactivationRequest from "../../components/AuthComponents/ReactivationRequest";
 
 import "../../components/AuthComponents/auth.css";
 
@@ -23,10 +24,15 @@ export default function Login({ onClose, isModal, onSwitchToSignup }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  // Deactivated for not verifying -> offer "Request reactivation".
+  const [isUnverifiedDeactivated, setIsUnverifiedDeactivated] = useState(false);
+  const [showReactivation, setShowReactivation] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setIsUnverifiedDeactivated(false);
+    setShowReactivation(false);
     setIsLoading(true);
 
     try {
@@ -52,6 +58,7 @@ export default function Login({ onClose, isModal, onSwitchToSignup }) {
         closeAndNavigate(from);
       } else {
         setError(data.error || "Login failed");
+        setIsUnverifiedDeactivated(data.code === "unverified_deactivated");
       }
     } catch (err) {
       console.error("Login error:", err);
@@ -108,6 +115,16 @@ export default function Login({ onClose, isModal, onSwitchToSignup }) {
         {error && <p className="error">{error}</p>}
         <PrimaryButton type="submit" isLoading={isLoading}>Sign In</PrimaryButton>
       </form>
+
+      {isUnverifiedDeactivated && !showReactivation && (
+        <p className="forgot" onClick={() => setShowReactivation(true)}>
+          Request reactivation
+        </p>
+      )}
+
+      {isUnverifiedDeactivated && showReactivation && (
+        <ReactivationRequest email={email} />
+      )}
 
       <p className="forgot" onClick={() => closeAndNavigate("/reset-password")}>
         Forgot password?

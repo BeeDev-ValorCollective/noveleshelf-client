@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { DB_API, ENDPOINTS } from '../../utils/api'
+import { verificationRequiredMessage } from '../../utils/verification'
 import useAuthStore from '../../store/authStore'
 import '../../components/BaseComponents/purchaseQuills.css'
 
@@ -52,7 +53,7 @@ export default function PurchaseQuills() {
             if (res.ok) {
                 window.location.href = data.checkout_url
             } else {
-                setError(data.error || 'Could not start checkout.')
+                setError(verificationRequiredMessage(data) || data.error || 'Could not start checkout.')
                 setPurchasingId(null)
             }
         } catch {
