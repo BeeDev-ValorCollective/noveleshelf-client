@@ -1,6 +1,7 @@
 import useAuthStore from '../../store/authStore'
 import FreeAuthorUpgrade from './FreeAuthorUpgrade'
 import PaidAuthorRequest from './PaidAuthorRequest'
+import RejoinAuthorRequest from './RejoinAuthorRequest'
 import Button from '../ui/Button'
 
 export default function AuthorUpgradeSection({ onLoginClick }) {
@@ -11,12 +12,27 @@ export default function AuthorUpgradeSection({ onLoginClick }) {
     const hasPaidAuthor = !!user?.author_profile
     const hasFreeAuthor = !!user?.free_author_profile
 
+    // Profiles they left (switched off, not deleted). They still "have" the
+    // profile, so the apply cards stay hidden; they get a rejoin card instead.
+    const leftPaid = user?.author_profile?.is_active === false
+    const leftFree = user?.free_author_profile?.is_active === false
+    const showRejoin = isAuthenticated && (leftPaid || leftFree)
+
     // Logged in and already has both profiles — nothing left to show
-    if (isAuthenticated && hasPaidAuthor && hasFreeAuthor) return null
+    if (isAuthenticated && hasPaidAuthor && hasFreeAuthor && !showRejoin) return null
 
     return (
         <div className='author-upgrade-section'>
-            
+
+            {/* REJOIN CARD -- authors who left */}
+            {showRejoin && (
+                <RejoinAuthorRequest
+                    accessToken={accessToken}
+                    leftPaid={leftPaid}
+                    leftFree={leftFree}
+                />
+            )}
+
             {/* FREE AUTHOR UPGRADE CARD */}
             {(!isAuthenticated || !hasFreeAuthor) && (
                 isAuthenticated ? (

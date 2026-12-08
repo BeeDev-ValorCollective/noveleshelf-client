@@ -22,7 +22,7 @@ const APPROVE_COPY = {
     leave_platform: {
         title: 'Complete: Remove author role',
         button: 'Remove author role',
-        note: "Takes their author profile offline and removes their author access. They keep their reader account, and readers keep chapters they've already bought.",
+        note: "Takes their author profile offline, hides their books from new readers, and removes their author access. They keep their reader account, and readers keep chapters they've already bought.",
     },
     rejoin_platform: {
         title: 'Complete: Restore author role',
@@ -32,7 +32,7 @@ const APPROVE_COPY = {
     delete_account: {
         title: 'Complete: Delete account',
         button: 'Delete account',
-        note: 'Only do this once their author business is wrapped up. Permanently removes their personal data and emails them a confirmation. Their books stay up under their pen name.',
+        note: 'Only do this once their author business is wrapped up. Permanently removes their personal data and emails them a confirmation. Their books are hidden from new readers; readers who already have them keep the chapters they unlocked.',
         confirm: 'Permanently delete this account? Make sure their author business is wrapped up. This cannot be undone.',
     },
 }

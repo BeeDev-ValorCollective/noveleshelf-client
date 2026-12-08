@@ -93,11 +93,19 @@ Unverified users can browse, shelve books and follow authors; reading chapters a
 
 ## Admin lists
 
-User Management, Author Requests and Book Approvals share `components/AdminComponents/AdminListControls.jsx` (Sort + "Show N" selects; options in `utils/adminList.js`). They map to the server's `order` (`newest`, `oldest`, `az`, `za`) and `page_size` (10/25/50/100, default 25 here) params, and changing either returns to page 1.
+User Management, Author Requests and Books share `components/AdminComponents/AdminListControls.jsx` (Sort + "Show N" selects; options in `utils/adminList.js`). They map to the server's `order` (`newest`, `oldest`, `az`, `za`) and `page_size` (10/25/50/100, default 25 here) params, and changing either returns to page 1.
 
-- User Management search runs on the server (`search` param, debounced ~300ms, previous request aborted). The list stays mounted while loading so the search box keeps focus.
+- User Management and Books search on the server (`search` param, debounced ~300ms, previous request aborted) using `AdminSearchBar.jsx` -- a pill search on its own full-width row, styled to match the admin dropdowns (`adminComponents.css`). The list stays mounted while loading so the search box keeps focus.
+- **Books** (`/admin/books`, `AdminBookApprovals.jsx`; was Book Approvals -- `/admin/book-approvals` redirects): search by title or author, filter by status and visibility, Visibility column. The book panel's Visibility section has Hide/Show and Feature/Unfeature (`books/admin/books/update/`). Hiding here marks the book `hidden_reason='admin'`, so an author rejoining won't bring it back.
 - User Management also filters by verification (Any / Verified / Not verified / Reactivation requested → `is_verified`, `reactivation_requested`). The user details panel has an **Account** section (Active/Deactivated, reactivation date + note) with state-dependent buttons: Reactivate & send verification (deactivated + unverified), Resend verification email (active + unverified), Reactivate account (deactivated + verified), Deactivate account (active). Results are applied locally because `refreshUser` only re-reads page 1.
 - The Gift Ink panel searches users the same way (25 results, A–Z) and keeps the selected recipient even if a new search no longer includes them.
+
+## Account deletion, leaving and rejoining
+
+- **Delete / leave:** Update Profile → `components/ProfileComponents/DeleteAccountSection.jsx`, same rules as the Expo app: readers, admins and moderators delete instantly with their password (`user/delete-account/`, server anonymizes the account); super admins can't; authors send a request (`user/author-exit-request/`) to stop being an author (paid / free / both, books get hidden) or delete their whole account.
+- **Rejoin:** authors whose profile was switched off see a **Rejoin as an Author** card on the dashboard (`DashboardComponents/RejoinAuthorRequest.jsx`, inside `AuthorUpgradeSection`) → `user/author-request/submit/` with `rejoin_platform` (asks paid / free / both when both are off). Admin approval brings the profile and its `author_left` books back.
+- **Admin side:** Author Requests shows the profile type and the author's note, and the approve button's label and explanation change per request type (`APPROVE_COPY` in `AuthorRequestDetail.jsx`). User Management's user panel has **Delete account** (`admin/users/delete-account/`; not for yourself or super admins).
+- Switched-off author roles are hidden from the Header role switcher; if the current role was one of them it falls back to reader.
 
 ---
 

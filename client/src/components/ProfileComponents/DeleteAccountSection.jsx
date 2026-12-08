@@ -19,6 +19,11 @@ const AUTHOR_REASON =
     "author business with us (your books, readers who've purchased your chapters, " +
     "and any earnings owed to you). Send a request and our team will contact you to finish it."
 
+// Client decision (Dec 8): leaving always hides the author's books.
+const BOOKS_HIDDEN_NOTE =
+    "Your books will be hidden from new readers. Readers who already have them " +
+    "keep the chapters they've unlocked."
+
 export default function DeleteAccountSection() {
     const navigate = useNavigate()
     const user = useAuthStore((state) => state.user)
@@ -141,6 +146,9 @@ export default function DeleteAccountSection() {
                         />
                         Stop being an author and keep my reader account
                     </label>
+                    {requestType === 'leave_platform' && (
+                        <p className='section-note'>{BOOKS_HIDDEN_NOTE}</p>
+                    )}
                     <label className='delete-account-option'>
                         <input
                             type='radio'
