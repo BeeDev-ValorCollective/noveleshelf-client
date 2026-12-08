@@ -3,6 +3,7 @@ import { resolveApiAuthorDisplay } from '../../utils/display'
 import Button from '../ui/Button'
 import Select from '../ui/Select'
 import AdminListControls from './AdminListControls'
+import AdminSearchBar from './AdminSearchBar'
 import { BOOK_SORT_OPTIONS } from '../../utils/adminList'
 
 const STATUS_OPTIONS = [
@@ -13,10 +14,22 @@ const STATUS_OPTIONS = [
     'draft',
 ]
 
-export default function BookApprovalList({ books, selectedBook, onSelect, page, totalPages, onPageChange, statusFilter, onStatusFilter, order, onOrder, pageSize, onPageSize }) {
+// Values map to is_visible on books/admin/books/.
+const VISIBILITY_OPTIONS = [
+    { value: '', label: 'Any visibility' },
+    { value: 'visible', label: 'Visible' },
+    { value: 'hidden', label: 'Hidden' },
+]
+
+export default function BookApprovalList({ books, selectedBook, onSelect, page, totalPages, onPageChange, statusFilter, onStatusFilter, order, onOrder, pageSize, onPageSize, search = '', onSearch, visibilityFilter = '', onVisibilityFilter }) {
     return (
         <div className='admin-list'>
             <div className='admin-filters'>
+                <AdminSearchBar
+                    value={search}
+                    onChange={onSearch}
+                    placeholder='Search title or author...'
+                />
                 <Select
                     variant='status'
                     value={statusFilter}
@@ -28,6 +41,17 @@ export default function BookApprovalList({ books, selectedBook, onSelect, page, 
                         <option key={s} value={s}>{BOOK_STATUS_LABELS[s] || s}</option>
                     ))}
 
+                </Select>
+                <Select
+                    variant='status'
+                    className='bff-select'
+                    aria-label='Visibility'
+                    value={visibilityFilter}
+                    onChange={(e) => { onVisibilityFilter(e.target.value); onPageChange(1) }}
+                >
+                    {VISIBILITY_OPTIONS.map(v => (
+                        <option key={v.value} value={v.value}>{v.label}</option>
+                    ))}
                 </Select>
                 <AdminListControls
                     sortOptions={BOOK_SORT_OPTIONS}
@@ -50,8 +74,7 @@ export default function BookApprovalList({ books, selectedBook, onSelect, page, 
                             <tr>
                                 <th>Title</th>
                                 <th>Author</th>
-                                <th>Rating</th>
-                                <th>Chapters</th>
+                                <th>Visibility</th>
                                 <th>Submitted</th>
                                 <th>Status</th>
                             </tr>
@@ -70,13 +93,21 @@ export default function BookApprovalList({ books, selectedBook, onSelect, page, 
                                             {book.has_pending_changes && (
                                                 <span className='pending-item-badge'>Has changes</span>
                                             )}
+                                            {book.is_featured && (
+                                                <span className='pending-item-badge'>Featured</span>
+                                            )}
                                         </td>
                                         <td>
                                             <span>{name}</span>
                                             <span className='admin-subtext'>{identifier}</span>
                                         </td>
-                                        <td>{book.content_rating?.code || 'NR'}</td>
-                                        <td>{book.chapter_count}</td>
+                                        <td>
+                                            {book.is_visible
+                                                ? 'Visible'
+                                                : book.hidden_reason === 'author_left'
+                                                    ? 'Hidden · author left'
+                                                    : 'Hidden'}
+                                        </td>
                                         <td>{book.submitted_at ? new Date(book.submitted_at).toLocaleDateString() : '—'}</td>
                                         <td>
                                             <span className={`project-status ${book.status}`}>

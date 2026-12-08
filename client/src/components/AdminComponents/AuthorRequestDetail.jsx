@@ -5,6 +5,37 @@ import Button from '../ui/Button'
 import Select from '../ui/Select'
 
 const STATUS_OPTIONS = ['pending', 'in_progress', 'not_at_this_time', 'cleared']
+// Leave/delete requests: "Not At This Time" doesn't fit (you can't refuse
+// someone leaving), and In Progress means wrapping up their business.
+const EXIT_STATUS_OPTIONS = ['pending', 'in_progress', 'cleared']
+const EXIT_REQUEST_TYPES = ['leave_platform', 'delete_account']
+
+const AUTHOR_TYPE_LABELS = {
+    paid: 'Paid author profile',
+    free: 'Free author profile',
+    both: 'Paid and free author profiles',
+}
+
+// What the approve button does, per request type (server:
+// approve_author_request in userApp/views/admin_views.py).
+const APPROVE_COPY = {
+    leave_platform: {
+        title: 'Complete: Remove author role',
+        button: 'Remove author role',
+        note: "Takes their author profile offline and removes their author access. They keep their reader account, and readers keep chapters they've already bought.",
+    },
+    rejoin_platform: {
+        title: 'Complete: Restore author role',
+        button: 'Restore author role',
+        note: 'Switches their author profile back on. Books hidden because they left are shown again; books hidden by an admin stay hidden.',
+    },
+    delete_account: {
+        title: 'Complete: Delete account',
+        button: 'Delete account',
+        note: 'Only do this once their author business is wrapped up. Permanently removes their personal data and emails them a confirmation. Their books stay up under their pen name.',
+        confirm: 'Permanently delete this account? Make sure their author business is wrapped up. This cannot be undone.',
+    },
+}
 
 export default function AuthorRequestDetail({ request, accessToken, onUpdated, onApproved, onClose }) {
     const [formData, setFormData] = useState({
@@ -72,6 +103,8 @@ export default function AuthorRequestDetail({ request, accessToken, onUpdated, o
             setError('First name and last name are required to approve a new author request.')
             return
         }
+        const confirmText = APPROVE_COPY[request.request_type]?.confirm
+        if (confirmText && !window.confirm(confirmText)) return
         setIsApproving(true)
         setError(null)
         setSuccess(null)
@@ -105,6 +138,9 @@ export default function AuthorRequestDetail({ request, accessToken, onUpdated, o
     }
 
     const isApproved = request.status === 'approved'
+    const isExitRequest = EXIT_REQUEST_TYPES.includes(request.request_type)
+    const statusOptions = isExitRequest ? EXIT_STATUS_OPTIONS : STATUS_OPTIONS
+    const approveCopy = APPROVE_COPY[request.request_type]
 
     return (
         <div className='request-detail'>
@@ -123,9 +159,24 @@ export default function AuthorRequestDetail({ request, accessToken, onUpdated, o
                 Submitted {new Date(request.created_at).toLocaleDateString()}
             </p>
 
+            {request.author_type && (
+                <div className='request-detail-section'>
+                    <label className='bff-label'>
+                        {request.request_type === 'rejoin_platform' ? 'Rejoining as' : 'Leaving'}
+                    </label>
+                    <p className='request-detail-text'>{AUTHOR_TYPE_LABELS[request.author_type] || request.author_type}</p>
+                </div>
+            )}
+
             {request.bio && (
                 <div className='request-detail-section'>
-                    <label className='bff-label'>Bio</label>
+                    {/* Leave/delete requests (author-exit-request) store the
+                        author's optional note in `bio`. */}
+                    <label className='bff-label'>
+                        {['leave_platform', 'delete_account'].includes(request.request_type)
+                            ? 'Note from author'
+                            : 'Bio'}
+                    </label>
                     <p className='request-detail-text'>{request.bio}</p>
                 </div>
             )}
@@ -155,8 +206,12 @@ export default function AuthorRequestDetail({ request, accessToken, onUpdated, o
                     onChange={(e) => setFormData(prev => ({ ...prev, status: e.target.value }))}
                     disabled={isApproved}
                 >
-                    {STATUS_OPTIONS.map(s => (
-                        <option key={s} value={s}>{REQUEST_STATUS_LABELS[s] || s}</option>
+                    {statusOptions.map(s => (
+                        <option key={s} value={s}>
+                            {isExitRequest && s === 'in_progress'
+                                ? 'In Progress — wrapping up'
+                                : REQUEST_STATUS_LABELS[s] || s}
+                        </option>
                     ))}
                 </Select>
 
@@ -216,7 +271,10 @@ export default function AuthorRequestDetail({ request, accessToken, onUpdated, o
 
             {!isApproved && (
                 <div className='request-approve-section'>
-                    <h3>Approve Request</h3>
+                    <h3>{approveCopy?.title || 'Approve Request'}</h3>
+                    {approveCopy?.note && (
+                        <p className='section-note'>{approveCopy.note}</p>
+                    )}
                     {request.request_type === 'new_author' && (
                         <>
                             <div className='bff-field'>
@@ -251,13 +309,19 @@ export default function AuthorRequestDetail({ request, accessToken, onUpdated, o
                         onClick={handleApprove}
                         disabled={isApproving}
                     >
-                        {isApproving ? 'Approving...' : 'Approve Request'}
+                        {isApproving ? 'Working...' : approveCopy?.button || 'Approve Request'}
                     </Button>
                 </div>
             )}
 
             {isApproved && (
-                <p className='form-success'>This request has been approved.</p>
+                <p className='form-success'>
+                    {request.request_type === 'delete_account'
+                        ? 'This account has been deleted.'
+                        : approveCopy
+                            ? 'This request has been completed.'
+                            : 'This request has been approved.'}
+                </p>
             )}
 
             {error && <p className='form-error'>{error}</p>}

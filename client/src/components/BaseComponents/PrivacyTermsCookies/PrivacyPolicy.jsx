@@ -23,10 +23,10 @@ export default function PrivacyPolicy() {
         <>
         <div className="privacy_header">
             <p>Type of website: Service</p>
-            <p>Effective date: 1st day of June 2026</p>
+            <p>Effective date: 8th day of December 2026</p>
         </div>
         <div className="general">
-            <p>noveleshelf.com (the "Site") is owned and operated by {Owner}. {DCO} is the data controller and can be contacted at:</p>
+            <p>noveleshelf.com, the Novel eShelf web app at app.noveleshelf.com, and the Novel eShelf mobile apps for iOS and Android (together, the "Site") are owned and operated by {Owner}. {DCO} is the data controller and can be contacted at:</p>
             <address>
                 <a href={`mailto:${DCOEmail}?subject=Regarding%20Privacy%20Policy...`}>{DCOEmail}</a>
                 <a href={DCO_PhoneLink}>{DCO_PhoneDisplay}</a>
@@ -58,17 +58,17 @@ export default function PrivacyPolicy() {
                 <ol>
                     <li>The conditions set out in this Privacy Policy.</li>
                 </ol>
-                <p>When the legal basis for us processing your persona data is that you have provided your consent to that processing, you may withdraw your consent at any time.  If you withdraw your consent, it will not make processing which we completed before you withdrew your consent unlawful.</p>
+                <p>When the legal basis for us processing your personal data is that you have provided your consent to that processing, you may withdraw your consent at any time.  If you withdraw your consent, it will not make processing which we completed before you withdrew your consent unlawful.</p>
             </div>
             <div className="section">
                 <h3>Legal Basis for Processing</h3>
                 <p>We collect and process personal data about users in the EU only when we have a legal basis for doing so under Article 6 of the GDPR</p>
-                <p>We rely on the following legal bases to collect and process the personal data of users in the EI:</p>
+                <p>We rely on the following legal bases to collect and process the personal data of users in the EU:</p>
                 <ol>
                     <li>Users have provided their consent to the processing of their data for one or  more specific purposes;</li>
-                    <li>Processing of user personal data is necessary for us or a third party to pursue a legitimate interest.  Our legitimate interest is not overriden vy the interests or fundamental rights and freedoms of users.  Our legitimate interest(s) are: We process personal data to prevent fraud and abuse, maintain the security and integrity of our platform, understand how users engage with our services in order to improve them (e.g., reading activity, streaks, app usage analytics), and support advertising that helps fund free access to content.;</li>
-                    <li>Processing of user personal data is necessary for us to take, at the request of a user, steps before entering a contract or for the performance of a contract to which a user is a party. If a user does not provide the personal data necessary to perform a contract the consequences are as follows: If a user does not provide the required personal data, we may be unable to create or maintain their account, provide access to reading features, process chapter purchases, or deliver the services they have requested.; and</li>
-                    <li>Processing of user personal data is necessary for us to comply with a legal obligation.  If a user does not provide the personal data necessary for us to perform a legal obligation the consequences are as follows: If a user does not provide the necessary data, we may be unable to comply with applicable legal or financial obligations, such as tax reporting or record-keeping requirements related to payment transactions, which my prevent us from processing payments or issuing payouts.</li>
+                    <li>Processing of user personal data is necessary for us or a third party to pursue a legitimate interest.  Our legitimate interest is not overridden by the interests or fundamental rights and freedoms of users.  Our legitimate interest(s) are: We process personal data to prevent fraud and abuse, maintain the security and integrity of our platform, understand how users engage with our services in order to improve them (e.g., reading activity, streaks, app usage analytics), and support advertising that helps fund free access to content;</li>
+                    <li>Processing of user personal data is necessary for us to take, at the request of a user, steps before entering a contract or for the performance of a contract to which a user is a party. If a user does not provide the personal data necessary to perform a contract the consequences are as follows: If a user does not provide the required personal data, we may be unable to create or maintain their account, provide access to reading features, process chapter purchases, or deliver the services they have requested; and</li>
+                    <li>Processing of user personal data is necessary for us to comply with a legal obligation.  If a user does not provide the personal data necessary for us to perform a legal obligation the consequences are as follows: If a user does not provide the necessary data, we may be unable to comply with applicable legal or financial obligations, such as tax reporting or record-keeping requirements related to payment transactions, which may prevent us from processing payments or issuing payouts.</li>
                 </ol>
             </div>
             <div className="section">
@@ -77,7 +77,7 @@ export default function PrivacyPolicy() {
             </div>
             <div className="section">
                 <h3>Data Collected Automatically</h3>
-                <p>When you visit and use our Site, we may automatically collect and store teh following information:</p>
+                <p>When you visit and use our Site, we may automatically collect and store the following information:</p>
                 <ol>
                     <li>IP address;</li>
                     <li>Location;</li>
@@ -96,13 +96,19 @@ export default function PrivacyPolicy() {
                     <li>Date of Birth;</li>
                     <li>Email address;</li>
                     <li>Payment information;</li>
+                    <li>Username, profile bio and profile photo;</li>
+                    <li>Reading activity, such as books on your shelf, chapters read and unlocked, reading progress, and login and reading streaks;</li>
+                    <li>Device type (web, iOS or Android) and, if you allow notifications, a push notification token; and</li>
+                    <li>Reading preferences, such as theme, font size and shelf order.</li>
                 </ol>
                 <p>This data may be collected using the following methods:</p>
                 <ol>
                     <li>Contact Form on Website;</li>
                     <li>Creating an account;</li>
-                    <li>Purchase content; and</li>
-                    <li>Update profile.</li>
+                    <li>Purchase content;</li>
+                    <li>Update profile;</li>
+                    <li>Reading and using the Site and apps; and</li>
+                    <li>Allowing push notifications in the mobile apps.</li>
                 </ol>
             </div>
             <div className="section">
@@ -112,7 +118,7 @@ export default function PrivacyPolicy() {
                 <ol>
                     <li>We use this data to operate and improve our platform, ensure security, understand user engagement, and support advertising.</li>
                 </ol>
-                <p>The data we collect when the user performs certain functions may be users for the following purposes:</p>
+                <p>The data we collect when the user performs certain functions may be used for the following purposes:</p>
                 <ol>
                     <li>Customer support;</li>
                     <li>Manage user accounts; and</li>
@@ -126,17 +132,21 @@ export default function PrivacyPolicy() {
                 <p><span>Third Parties</span></p>
                 <p>We may share user data with the following third parties:</p>
                 <ol>
-                    <li>Stripe; and</li>
-                    <li>Digital Ocean.</li>
+                    <li>Stripe (payments);</li>
+                    <li>Digital Ocean (hosting);</li>
+                    <li>Expo (push notifications and mobile app updates), which delivers notifications through Apple and Google; and</li>
+                    <li>Google (Gmail), which delivers account emails such as verification and password reset emails.</li>
                 </ol>
                 <p>We may share the following user data with third parties:</p>
                 <ol>
-                    <li>Payment information; and</li>
+                    <li>Payment information;</li>
+                    <li>Email address (to send account emails);</li>
+                    <li>Push notification tokens and notification content; and</li>
                     <li>Infrastructure-level access.</li>
                 </ol>
                 <p>We may share user data with third parties for the following purposes:</p>
                 <ol>
-                    <li>We share data with third parties to process payments, host our platform, and deliver advertising.</li>
+                    <li>We share data with third parties to process payments, host our platform, send account emails and push notifications, and deliver advertising.</li>
                 </ol>
                 <p>Third parties will not be able to access user data beyond what is reasonably necessary to achieve the given purpose.</p>
                 <p><span>Other Disclosures</span></p>
@@ -182,7 +192,7 @@ export default function PrivacyPolicy() {
                     <li>Right to erasure;</li>
                     <li>Right to restrict processing;</li>
                     <li>Right to data portability; and</li>
-                    <li>right to object</li>
+                    <li>Right to object.</li>
                 </ol>
             </div>
             <div className="section">
@@ -198,10 +208,11 @@ export default function PrivacyPolicy() {
             </div>
             <div className="section">
                 <h3>Do Not Track Notice</h3>
-                <p>Do Not Track ("DNT") is a privacy preference that you can set in certain web browsers.  We do  not track the users of our Site oer time and across third party websites and therefore do not respond to browser-initiated DNT signals.  We are not responsible for and cannot guarantee how any third parties who interact with our Site and your data will respond to DNT signals.</p>
+                <p>Do Not Track ("DNT") is a privacy preference that you can set in certain web browsers.  We do  not track the users of our Site over time and across third party websites and therefore do not respond to browser-initiated DNT signals.  We are not responsible for and cannot guarantee how any third parties who interact with our Site and your data will respond to DNT signals.</p>
             </div>
             <div className="section">
                 <h3>How to Access, Modify, Delete, or Challenge the Data Collected</h3>
+                <p>You can delete your account at any time from your account settings on the Site or in the Novel eShelf app (Settings). Reader accounts are deleted immediately: your personal data (name, email, date of birth, profile and reading history) is removed and your shelf and any unspent currency are lost. Author accounts are closed by request so that any books, reader purchases and earnings can be settled first. We keep records of payments and transactions, and reviews or comments you posted, in a form that no longer identifies you, where we need them for legal, tax or accounting purposes.</p>
                 <p>If you would like to know if we have collected your personal data, how we have used your personal data, if we have disclosed your personal data and to who we disclosed your personal data, if you would like your data to be deleted or modified in any way, or if you would like to exercise any of your other rights under the GDPR, please contact our privacy officer here:</p>
                 <address>
                     <p>{PCO}</p>
@@ -240,7 +251,7 @@ export default function PrivacyPolicy() {
             </div>
             <div className="section">
                 <h3>Complaints</h3>
-                <p>If you have any complaints about how we process your personal data, please contact us through the contact methods listed in the <span className="italic">Contact Information</span> section so that we can, where possible, resolve the issues.  If you feel we have not addressed your concern in a satisfactory manner you may contact a supervisory authority.  You also have the right to directly may an complaint to a supervisory authority.  You can loge a complaint with a supervisory authority by contacting the Users in the EU or UK have the right to lodge a complaint with their local data protection supervisory authority.</p>
+                <p>If you have any complaints about how we process your personal data, please contact us through the contact methods listed in the <span className="italic">Contact Information</span> section so that we can, where possible, resolve the issues.  If you feel we have not addressed your concern in a satisfactory manner you may contact a supervisory authority.  You also have the right to make a complaint directly to a supervisory authority. Users in the EU or UK can lodge a complaint with their local data protection supervisory authority.</p>
             </div>
             <div className="section">
                 <h3>Contact Information</h3>

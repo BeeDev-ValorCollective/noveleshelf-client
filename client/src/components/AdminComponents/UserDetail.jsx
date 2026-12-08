@@ -264,6 +264,23 @@ export default function UserDetail({ user, accessToken, isSuperAdmin, onUpdated,
                             Reactivate account
                         </Button>
                     )}
+                    {/* Mainly for authors who requested deletion, once their
+                        author business is wrapped up. Anonymizes the account
+                        (server: userApp/account_deletion.py). */}
+                    {!user.admin_profile?.is_super_admin && !user.email?.endsWith('@deleted.invalid') && (
+                        <Button
+                            variant='secondary'
+                            size='sm'
+                            disabled={isWorking}
+                            onClick={() => handleAccountAction(
+                                ENDPOINTS.adminDeleteAccount,
+                                `Permanently delete ${user.email}? Their personal data is removed and this can't be undone. Transactions, reviews and comments are kept under an anonymous name.`,
+                                {}
+                            )}
+                        >
+                            Delete account
+                        </Button>
+                    )}
                     {isActive && (
                         <Button
                             variant='secondary'

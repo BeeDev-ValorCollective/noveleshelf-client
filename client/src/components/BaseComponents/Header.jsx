@@ -29,8 +29,10 @@ export default function Header({ onLoginClick, onSignupClick }) {
 
     const availableRoles = []
     if (user?.profile) availableRoles.push({ role: 'reader', label: 'Reader' })
-    if (user?.free_author_profile) availableRoles.push({ role: 'free_author', label: 'Free Author' })
-    if (user?.author_profile) availableRoles.push({ role: 'author', label: 'Author' })
+    // Author profiles switched off when an author leaves the platform
+    // (is_active false) no longer count as a role.
+    if (user?.free_author_profile && user.free_author_profile.is_active !== false) availableRoles.push({ role: 'free_author', label: 'Free Author' })
+    if (user?.author_profile && user.author_profile.is_active !== false) availableRoles.push({ role: 'author', label: 'Author' })
     if (user?.moderator_profile) availableRoles.push({ role: 'moderator', label: 'Moderator' })
     if (user?.admin_profile) availableRoles.push({ role: 'admin', label: 'Admin' })
 
@@ -65,7 +67,7 @@ export default function Header({ onLoginClick, onSignupClick }) {
                         <Link to="/dashboard" onClick={() => setMenuOpen(false)}>Dashboard</Link>
                         <Link to="/admin/users" onClick={() => setMenuOpen(false)}>User Management</Link>
                         <Link to="/admin/author-requests" onClick={() => setMenuOpen(false)}>Author Requests</Link>
-                        <Link to="/admin/book-approvals" onClick={() => setMenuOpen(false)}>Book Approvals</Link>
+                        <Link to="/admin/books" onClick={() => setMenuOpen(false)}>Books</Link>
                             <a
                                 href={DJANGO_ADMIN_URL}
                                 target="_blank"
@@ -95,6 +97,15 @@ export default function Header({ onLoginClick, onSignupClick }) {
     }
 
     // Close avatar menu on outside click
+    // If they're still sitting in an author role that was switched off
+    // (they left the platform as an author), drop them back to reader.
+    useEffect(() => {
+        if (!user) return
+        const leftPaid = currentRole === 'author' && user.author_profile?.is_active === false
+        const leftFree = currentRole === 'free_author' && user.free_author_profile?.is_active === false
+        if (leftPaid || leftFree) setCurrentRole('reader')
+    }, [user, currentRole, setCurrentRole])
+
     useEffect(() => {
         function handleClickOutside(event) {
             if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -236,7 +247,7 @@ export default function Header({ onLoginClick, onSignupClick }) {
                                         <Link to="/dashboard" onClick={() => setMobileNavOpen(false)}>Dashboard</Link>
                                         <Link to="/admin/users" onClick={() => setMobileNavOpen(false)}>User Management</Link>
                                         <Link to="/admin/author-requests" onClick={() => setMobileNavOpen(false)}>Author Requests</Link>
-                                        <Link to="/admin/book-approvals" onClick={() => setMobileNavOpen(false)}>Book Approvals</Link>
+                                        <Link to="/admin/books" onClick={() => setMobileNavOpen(false)}>Books</Link>
                                             <a
                                                 href={DJANGO_ADMIN_URL}
                                                 target="_blank"

@@ -46,6 +46,57 @@
     box-sizing: border-box;
 }
 
+/* Admin search (AdminSearchBar.jsx) -- matches the library search
+   (library-search.css) and sits on its own full-width row, so the dropdowns
+   share the row below instead of the last one wrapping onto a row by itself. */
+.admin-search-bar {
+    flex: 1 1 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1a1c2e;
+    /* Same background + border as the admin dropdowns (see ADMIN DROPDOWN
+       VISIBILITY FIX below), not the library's purple. */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+}
+
+.admin-search-icon {
+    /* Text + icons match the admin dropdowns (white), not the library's purple */
+    color: rgba(255, 255, 255, 0.7);
+    flex-shrink: 0;
+}
+
+.admin-search-input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.admin-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.admin-search-clear {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    display: flex;
+    padding: 0;
+}
+
+.admin-search-clear:hover {
+    color: #ffffff;
+}
+
 /* ==========================================================================
     MAIN TWO-COLUMN GRID LAYOUT
    ========================================================================== */

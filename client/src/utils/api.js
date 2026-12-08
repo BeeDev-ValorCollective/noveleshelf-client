@@ -28,6 +28,8 @@ export const ENDPOINTS = {
     defaultRoleUpdate: 'user/default-role/update/',
     freeAuthorProfileUpdate: 'user/free-author-profile/update/',
     moderatorProfileUpdate: 'user/moderator-profile/update/',
+    deleteAccount: 'user/delete-account/',
+    authorExitRequest: 'user/author-exit-request/',
 
     // ─── Follow ───────────────────────────────────────────────────
     follow: {
@@ -112,6 +114,7 @@ export const ENDPOINTS = {
     adminReactivateUser: 'admin/users/reactivate-user/',
     adminResendVerification: 'admin/users/resend-verification/',
     adminReactivateAndVerify: 'admin/users/reactivate-and-verify/',
+    adminDeleteAccount: 'admin/users/delete-account/',
     adminUpgradeToAuthor: 'admin/users/author-upgrade/',
     adminUpgradeToAdmin: 'admin/users/admin-upgrade/',
     adminUpgradeToModerator: 'admin/users/moderator-upgrade/',

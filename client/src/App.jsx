@@ -1,5 +1,5 @@
 import React, { Suspense, useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css'
 import { useAuthHandoffListener } from './hooks/useAuthHandoffListener';
 
@@ -204,11 +204,13 @@ function AppContent() {
               <AdminAuthorRequests />
             </ProtectedRoute>
           } />
-          <Route path="/admin/book-approvals" element={
+          <Route path="/admin/books" element={
             <ProtectedRoute allowedRoles={['admin']}>
               <AdminBookApprovals />
             </ProtectedRoute>
           } />
+          {/* Old address for the Books page (was "Book Approvals") */}
+          <Route path="/admin/book-approvals" element={<Navigate to="/admin/books" replace />} />
           <Route path="/admin/users" element={
             <ProtectedRoute allowedRoles={['admin']}>
               <AdminUserManagement />

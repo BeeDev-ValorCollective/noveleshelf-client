@@ -1,6 +1,7 @@
 import Button from "../ui/Button";
 import Select from "../ui/Select";
 import AdminListControls from "./AdminListControls";
+import AdminSearchBar from "./AdminSearchBar";
 import { USER_SORT_OPTIONS } from "../../utils/adminList";
 
 const ROLE_OPTIONS = [
@@ -25,12 +26,10 @@ export default function UserList({ users, isLoading, selectedUser, onSelect, sea
     return (
         <div className='admin-list'>
             <div className='admin-filters'>
-                <input
-                    type='text'
-                    className='bff-input'
-                    placeholder='Search by email...'
+                <AdminSearchBar
                     value={search}
-                    onChange={(e) => onSearch(e.target.value)}
+                    onChange={onSearch}
+                    placeholder='Search by email...'
                 />
                 <Select
                     variant="status"
