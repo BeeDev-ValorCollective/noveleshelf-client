@@ -29,6 +29,7 @@ const Unsubscribe = React.lazy(() => import('./views/Unsubscribe'))
 const ErrorPage = React.lazy(() => import('./views/ErrorPage'))
 const Privacy = React.lazy(() => import('./views/Privacy'))
 const Terms = React.lazy(() => import('./views/Terms'))
+const DeleteAccount = React.lazy(() => import('./views/DeleteAccount'))
 
 // Auth Pages
 const Login = React.lazy(() => import('./views/AuthViews/Login'))
@@ -119,6 +120,8 @@ function AppContent() {
           <Route path="/agreement/free-author" element={<FreeAuthorAgreement />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          {/* Public -- account deletion steps (Google Play Data safety link) */}
+          <Route path="/delete-account" element={<DeleteAccount />} />
           <Route path='/unsubscribe' element={<Unsubscribe />} />
           <Route path="/unauthorized" element={<ErrorPage type="unauthorized" />} />
           <Route path="*" element={<ErrorPage type="notFound" />} />
