@@ -1,0 +1,58 @@
+/* OpenInAppPrompt.jsx */
+.open-in-app-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.open-in-app-box {
+    width: 100%;
+    max-width: 360px;
+    background: #1a1c2e;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.open-in-app-title {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #ffffff;
+    font-family: "Fredericka the Great", serif;
+}
+
+.open-in-app-text {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.open-in-app-button {
+    display: block;
+    padding: 0.75rem;
+    border-radius: 999px;
+    background: var(--accent-coral, #e05555);
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.open-in-app-cancel {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+}

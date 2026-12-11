@@ -7,6 +7,7 @@ import Header from './components/BaseComponents/Header'
 import Footer from './components/BaseComponents/Footer'
 import ProtectedRoute from './components/AuthComponents/ProtectedRoute';
 import VerificationBanner from './components/BaseComponents/VerificationBanner';
+import OpenInAppPrompt from './components/BaseComponents/OpenInAppPrompt';
 import MaintenanceNotice from './components/MaintenanceNotice'
 import useUser from './hooks/useUser'
 import ScrollToTop from './components/ScrollToTop'
@@ -221,6 +222,8 @@ function AppContent() {
         </Routes>
       </main>
       <Footer />
+      {/* Phones: tap to open the Novel eShelf app (or web app) -- see sendToExpo */}
+      <OpenInAppPrompt />
 
       <Suspense>
         {modal === 'login' && (

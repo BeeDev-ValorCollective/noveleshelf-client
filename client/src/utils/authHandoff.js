@@ -2,7 +2,24 @@
 import { DB_API, ENDPOINTS } from './api';
 import useAuthStore from '../store/authStore';
 
+import useOpenInAppStore from '../store/openInAppStore';
+
 const EXPO_WEB_URL = import.meta.env.VITE_APP_URL;
+
+// Open in app: app.noveleshelf.com links are universal links (iOS) / app
+// links (Android) -- they open the Novel eShelf app when it's installed and
+// the web app when it isn't. Phones only follow those links from a direct
+// tap, not from a redirect that runs after the handoff-token fetch, so on
+// phones we show a "Continue" tap (OpenInAppPrompt.jsx) instead of
+// redirecting. Desktop keeps the direct redirect to the web app.
+// Off unless VITE_OPEN_IN_APP=true -- turn on once the apps are live in the
+// stores (until then everyone uses the web app).
+function shouldOfferOpenInApp() {
+  if (import.meta.env.VITE_OPEN_IN_APP !== 'true') return false;
+  const ua = navigator.userAgent || '';
+  const isIPadOS = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  return /iPhone|iPad|iPod|Android/.test(ua) || isIPadOS;
+}
 
 export async function sendToExpo(nextPath = '') {
   const { accessToken } = useAuthStore.getState();
@@ -22,7 +39,13 @@ export async function sendToExpo(nextPath = '') {
     const query = nextPath
     ? `token=${data.handoff_token}&next=${encodeURIComponent(nextPath)}`
     : `token=${data.handoff_token}`;
-    window.location.href = `${EXPO_WEB_URL}/handoff?${query}`;
+    const handoffUrl = `${EXPO_WEB_URL}/handoff?${query}`;
+    if (shouldOfferOpenInApp()) {
+      // Handoff tokens last 90s -- plenty for one tap.
+      useOpenInAppStore.getState().show(handoffUrl);
+    } else {
+      window.location.href = handoffUrl;
+    }
     return true;
   } catch (err) {
     console.error('sendToExpo error:', err);
