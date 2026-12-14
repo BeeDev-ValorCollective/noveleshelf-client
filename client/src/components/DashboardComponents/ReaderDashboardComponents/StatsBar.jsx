@@ -109,6 +109,16 @@ export default function RenderStatsBar({ onBonusBadgeChange }) {
                     <h2 className='reader-stat-value'>4.3</h2>
                 </div> */}
             </div>
+
+            {/* Daily login Black Ink held until the email is verified
+                (server pays it out on verification). */}
+            {stats.pending_login_reward > 0 && (
+                <p className='reader-pending-reward'>
+                    <strong>{stats.pending_login_reward} Black Ink waiting</strong>
+                    {' '}— verify your email to claim it. You can resend the
+                    verification email from the banner at the top of the page.
+                </p>
+            )}
         </section>
     );
 }

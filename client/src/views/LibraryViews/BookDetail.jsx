@@ -423,7 +423,15 @@ export default function BookDetail() {
                     {backLabel}
                 </Button>
 
-                <BookDetailHero book={book} isFollowingAuthor={isFollowingAuthor} isFollowLoading={isFollowLoading} onAuthorFollow={handleAuthorFollow} isOwnBook={isOwnBook} />
+                <BookDetailHero
+                    book={book}
+                    isFollowingAuthor={isFollowingAuthor}
+                    isFollowLoading={isFollowLoading}
+                    onAuthorFollow={handleAuthorFollow}
+                    isOwnBook={isOwnBook}
+                    isInShelf={isInShelf}
+                    onAddedToShelf={() => setIsInShelf(true)}
+                />
 
                 <BookDetailDescription
                     description={book.description}

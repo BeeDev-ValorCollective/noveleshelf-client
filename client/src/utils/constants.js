@@ -13,6 +13,7 @@ export const REQUEST_TYPE_LABELS = {
     contract_addendum: 'Contract Addendum',
     leave_platform: 'Leave Platform',
     rejoin_platform: 'Rejoin Platform',
+    delete_account: 'Delete Account',
 }
 
 export const BOOK_STATUS_LABELS = {

@@ -8,7 +8,7 @@ export default function PendingBookApprovals({ books, isLoading, error }) {
                 <Button
                     variant="ghost"
                     size="sm"
-                    href='/admin/book-approvals'
+                    href='/admin/books'
                     className='view-all-link'
                 >
                     View All

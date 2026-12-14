@@ -16,20 +16,36 @@ export default function AdminBookApprovals() {
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState(null)
     const [statusFilter, setStatusFilter] = useState('pending_approval')
+    const [search, setSearch] = useState('')
+    const [debouncedSearch, setDebouncedSearch] = useState('')
+    // '' | 'visible' | 'hidden' -> is_visible on the server
+    const [visibilityFilter, setVisibilityFilter] = useState('')
     const [order, setOrder] = useState('newest')
     const [pageSize, setPageSize] = useState(ADMIN_DEFAULT_PAGE_SIZE)
     const [page, setPage] = useState(1)
     const [totalPages, setTotalPages] = useState(1)
     const [selectedBook, setSelectedBook] = useState(null)
 
-    const fetchBooks = async () => {
+    // Search runs on the server; wait for typing to pause before fetching.
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedSearch(search.trim())
+            setPage(1)
+        }, 300)
+        return () => clearTimeout(timer)
+    }, [search])
+
+    const fetchBooks = async (signal) => {
         setIsLoading(true)
         setError(null)
         try {
             const params = new URLSearchParams({ page, page_size: pageSize, order })
             if (statusFilter) params.append('status', statusFilter)
+            if (debouncedSearch) params.append('search', debouncedSearch)
+            if (visibilityFilter) params.append('is_visible', visibilityFilter === 'visible' ? 'true' : 'false')
             const res = await fetch(`${DB_API}${ENDPOINTS.adminBooks}?${params}`, {
-                headers: { Authorization: `Bearer ${accessToken}` }
+                headers: { Authorization: `Bearer ${accessToken}` },
+                signal,
             })
             const data = await res.json()
             if (res.ok) {
@@ -38,16 +54,21 @@ export default function AdminBookApprovals() {
             } else {
                 setError(data.error || 'Could not load books.')
             }
-        } catch {
+        } catch (err) {
+            if (err.name === 'AbortError') return
             setError('Unable to connect. Please try again.')
         } finally {
-            setIsLoading(false)
+            if (!signal.aborted) setIsLoading(false)
         }
     }
 
     useEffect(() => {
-        if (accessToken) fetchBooks()
-    }, [accessToken, statusFilter, order, pageSize, page])
+        if (!accessToken) return
+        // Abort the previous request so a slow, older response can't overwrite a newer one.
+        const controller = new AbortController()
+        fetchBooks(controller.signal)
+        return () => controller.abort()
+    }, [accessToken, statusFilter, visibilityFilter, debouncedSearch, order, pageSize, page])
 
     const handleBookUpdated = (updatedBook) => {
         setBooks(prev => prev.map(b => b.id === updatedBook.id ? updatedBook : b))
@@ -69,44 +90,47 @@ export default function AdminBookApprovals() {
                 >
                     ← Back to dashboard
                 </Button>
-                <h1>Book Approvals</h1>
+                <h1>Books</h1>
             </div>
 
             {isLoading && <p className='section-note'>Loading...</p>}
             {error && <p className='form-error'>{error}</p>}
 
-            {!isLoading && !error && (
-                <div className='admin-layout'>
-                    <BookApprovalList
-                        books={books}
-                        selectedBook={selectedBook}
-                        onSelect={setSelectedBook}
-                        page={page}
-                        totalPages={totalPages}
-                        onPageChange={setPage}
-                        statusFilter={statusFilter}
-                        onStatusFilter={setStatusFilter}
-                        order={order}
-                        onOrder={setOrder}
-                        pageSize={pageSize}
-                        onPageSize={setPageSize}
-                    />
-                    <div className='admin-detail'>
-                        {!selectedBook && (
-                            <p className='section-note'>Select a book to review.</p>
-                        )}
-                        {selectedBook && (
-                            <BookApprovalDetail
-                                book={selectedBook}
-                                accessToken={accessToken}
-                                onUpdated={handleBookUpdated}
-                                onActioned={handleBookActioned}
-                                onClose={() => setSelectedBook(null)}
-                            />
-                        )}
-                    </div>
+            {/* Stays mounted while loading so the search box keeps focus */}
+            <div className='admin-layout'>
+                <BookApprovalList
+                    books={books}
+                    search={search}
+                    onSearch={setSearch}
+                    visibilityFilter={visibilityFilter}
+                    onVisibilityFilter={setVisibilityFilter}
+                    selectedBook={selectedBook}
+                    onSelect={setSelectedBook}
+                    page={page}
+                    totalPages={totalPages}
+                    onPageChange={setPage}
+                    statusFilter={statusFilter}
+                    onStatusFilter={setStatusFilter}
+                    order={order}
+                    onOrder={setOrder}
+                    pageSize={pageSize}
+                    onPageSize={setPageSize}
+                />
+                <div className='admin-detail'>
+                    {!selectedBook && (
+                        <p className='section-note'>Select a book to review.</p>
+                    )}
+                    {selectedBook && (
+                        <BookApprovalDetail
+                            book={selectedBook}
+                            accessToken={accessToken}
+                            onUpdated={handleBookUpdated}
+                            onActioned={handleBookActioned}
+                            onClose={() => setSelectedBook(null)}
+                        />
+                    )}
                 </div>
-            )}
+            </div>
         </div>
     )
 }

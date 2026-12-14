@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import useAuthStore from '../../store/authStore'
 import { DB_API, ENDPOINTS } from '../../utils/api'
+import { verificationRequiredMessage } from '../../utils/verification'
 
 export default function RedeemPromo() {
     const [code, setCode] = useState('')
@@ -36,7 +37,7 @@ export default function RedeemPromo() {
                 setStatus('error')
                 // Backend already returns a human-readable message, e.g.
                 // "Invalid code.", "This code has expired.", "You've already redeemed this code."
-                setMessage(data.error || 'That code didn\'t work.')
+                setMessage(verificationRequiredMessage(data) || data.error || 'That code didn\'t work.')
                 return
             }
 

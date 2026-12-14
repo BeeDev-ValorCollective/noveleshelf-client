@@ -57,6 +57,38 @@ export default function BookApprovalDetail({ book, accessToken, onUpdated, onAct
         }
     }
 
+    // Visibility / featured (Book Management). Sends only the changed flag
+    // to the same admin update endpoint. Hiding records hidden_reason='admin'
+    // on the server: readers who have the book keep free + unlocked
+    // chapters, nobody new can find it, and no new unlocks.
+    const handleFlagUpdate = async (changes, confirmText, successText) => {
+        if (confirmText && !window.confirm(confirmText)) return
+        setIsUpdating(true)
+        setError(null)
+        setSuccess(null)
+        try {
+            const res = await fetch(`${DB_API}${ENDPOINTS.adminBookUpdate}`, {
+                method: 'PATCH',
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ book_id: book.id, ...changes }),
+            })
+            const data = await res.json().catch(() => ({}))
+            if (res.ok) {
+                setSuccess(successText)
+                onUpdated(data.book)
+            } else {
+                setError(data.error || 'Could not update book.')
+            }
+        } catch {
+            setError('Unable to connect. Please try again.')
+        } finally {
+            setIsUpdating(false)
+        }
+    }
+
     const handleApprove = async () => {
         if (!readerNotes.trim()) {
             setError('Reader notes are required to approve.')
@@ -180,6 +212,65 @@ export default function BookApprovalDetail({ book, accessToken, onUpdated, onAct
                     <span> · Submitted {new Date(book.submitted_at).toLocaleDateString()}</span>
                 )}
             </p>
+
+            {book.status === 'approved' && (
+                <div className='request-detail-section'>
+                    <label className='bff-label'>Visibility</label>
+                    <p className='request-detail-text'>
+                        {book.is_visible
+                            ? 'Visible in the library.'
+                            : book.hidden_reason === 'author_left'
+                                ? 'Hidden — the author left the platform.'
+                                : 'Hidden by admin.'}
+                    </p>
+                    {!book.is_visible && (
+                        <p className='section-note'>
+                            Readers who already have it keep free and unlocked chapters. Nobody new can find it, and no new chapters can be unlocked.
+                        </p>
+                    )}
+                    <div className='book-approval-actions' style={{ marginTop: '8px' }}>
+                        {book.is_visible ? (
+                            <Button
+                                variant='secondary'
+                                size='sm'
+                                disabled={isWorking}
+                                onClick={() => handleFlagUpdate(
+                                    { is_visible: false },
+                                    `Hide "${book.title}"? Readers who already have it keep free and unlocked chapters, but nobody new can find it and no new chapters can be unlocked.`,
+                                    'Book hidden.'
+                                )}
+                            >
+                                Hide book
+                            </Button>
+                        ) : (
+                            <Button
+                                variant='secondary'
+                                size='sm'
+                                disabled={isWorking}
+                                onClick={() => handleFlagUpdate(
+                                    { is_visible: true },
+                                    `Show "${book.title}" in the library again?`,
+                                    'Book is visible again.'
+                                )}
+                            >
+                                Show book
+                            </Button>
+                        )}
+                        <Button
+                            variant='secondary'
+                            size='sm'
+                            disabled={isWorking}
+                            onClick={() => handleFlagUpdate(
+                                { is_featured: !book.is_featured },
+                                null,
+                                book.is_featured ? 'Removed from featured.' : 'Book featured.'
+                            )}
+                        >
+                            {book.is_featured ? 'Unfeature' : 'Feature'}
+                        </Button>
+                    </div>
+                </div>
+            )}
 
             {book.cover_image && (
                 <img

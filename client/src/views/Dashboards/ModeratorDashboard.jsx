@@ -15,9 +15,10 @@ export default function ModeratorDashboard() {
     const { user } = useUser()
     const currentProfile = useAuthStore((state) => state.currentProfile)
     const currentRole = useAuthStore((state) => state.currentRole)
+    // Hooks must run before any early return (same order every render).
+    const fullName = useFullName()
     if (!user) return <p>Loading...</p>
 
-    const fullName = useFullName()
 
 
     return (

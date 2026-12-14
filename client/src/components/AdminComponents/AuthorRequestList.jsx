@@ -5,7 +5,7 @@ import AdminListControls from './AdminListControls'
 import { REQUEST_SORT_OPTIONS } from '../../utils/adminList'
 
 const STATUS_OPTIONS = ['pending', 'in_progress', 'not_at_this_time', 'cleared']
-const REQUEST_TYPES = ['new_author', 'new_genre', 'tier_review', 'contract_addendum', 'leave_platform', 'rejoin_platform']
+const REQUEST_TYPES = ['new_author', 'new_genre', 'tier_review', 'contract_addendum', 'leave_platform', 'rejoin_platform', 'delete_account']
 
 export default function AuthorRequestList({ requests, selectedRequest, onSelect, page, totalPages, onPageChange, statusFilter, typeFilter, onStatusFilter, onTypeFilter, order, onOrder, pageSize, onPageSize }) {
     return (

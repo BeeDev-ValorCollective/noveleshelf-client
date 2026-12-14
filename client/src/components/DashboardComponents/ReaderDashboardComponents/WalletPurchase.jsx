@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 
 import useAuthStore from '../../../store/authStore'
 import { DB_API, ENDPOINTS } from '../../../utils/api'
+import { verificationRequiredMessage } from '../../../utils/verification'
 import Button from '../../ui/Button'
 import './readerDashboard.css'
 
@@ -39,7 +40,7 @@ export default function WalletPurchase() {
                 setStatus('error')
                 // Backend already returns a human-readable message, e.g.
                 // "Invalid code.", "This code has expired.", "You've already redeemed this code."
-                setMessage(data.error || 'That code didn\'t work.')
+                setMessage(verificationRequiredMessage(data) || data.error || 'That code didn\'t work.')
                 return
             }
 

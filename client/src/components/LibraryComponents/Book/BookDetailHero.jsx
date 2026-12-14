@@ -1,23 +1,77 @@
+import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { getMediaUrl } from '../../../utils/api'
-import { UserStar, BookmarkPlus } from 'lucide-react'
+import { DB_API, ENDPOINTS, getMediaUrl } from '../../../utils/api'
+import { UserStar, BookmarkPlus, BookOpenCheck } from 'lucide-react'
 import useAuthStore from '../../../store/authStore'
 import { sendToExpo } from '../../../utils/authHandoff'
 import Button from '../../ui/Button'
 
-export default function BookDetailHero({ book, isFollowingAuthor, isFollowLoading, onAuthorFollow, isOwnBook }) {
+// Ratings the iOS app doesn't list (server: booksApp/platform_filters.py).
+// For these, readers add the book here and read it from their shelf in any app.
+const SHELF_NOTE_RATINGS = ['E', 'X']
+
+export default function BookDetailHero({ book, isFollowingAuthor, isFollowLoading, onAuthorFollow, isOwnBook, isInShelf, onAddedToShelf }) {
     const { author } = book
     const navigate = useNavigate()
     const location = useLocation()
     const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
+    const accessToken = useAuthStore((state) => state.accessToken)
 
-    const handleAddToShelf = () => {
+    const [isAdding, setIsAdding] = useState(false)
+    const [shelfError, setShelfError] = useState('')
+
+    // Adds the book to the shelf right here (the app may not list every book,
+    // so Vite can't rely on the app's book page for adding). Once it's on the
+    // shelf the button opens it in the app.
+    const handleAddToShelf = async () => {
         if (!isAuthenticated) {
             navigate('/login', { state: { from: location.pathname } })
             return
         }
-        sendToExpo(`(protected)/(reader-tabs)/book/${book.id}`)
+
+        if (isInShelf) {
+            sendToExpo(`(protected)/(reader-tabs)/book/${book.id}`)
+            return
+        }
+
+        setIsAdding(true)
+        setShelfError('')
+        try {
+            const res = await fetch(`${DB_API}${ENDPOINTS.readerAddBook}`, {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ book_id: book.id }),
+            })
+            const data = await res.json().catch(() => ({}))
+            if (res.ok) {
+                onAddedToShelf?.()
+            } else {
+                console.error('Unable to add book to shelf:', data)
+                setShelfError(data.detail || 'Could not add this book to your shelf.')
+            }
+        } catch (err) {
+            console.error('Add to shelf request failed:', err)
+            setShelfError('Unable to connect. Please try again.')
+        } finally {
+            setIsAdding(false)
+        }
     }
+
+    const shelfButtonLabel = !isAuthenticated
+        ? 'Sign in to Add'
+        : isInShelf === null
+            ? 'Checking your shelf…'
+            : isAdding
+                ? 'Adding…'
+                : isInShelf
+                    ? 'On Your Shelf — Open'
+                    : 'Add to Shelf'
+
+    const showShelfNote =
+        SHELF_NOTE_RATINGS.includes(book.content_rating?.code) && !isInShelf
 
     return (
         <div className='bd-hero'>
@@ -118,10 +172,17 @@ export default function BookDetailHero({ book, isFollowingAuthor, isFollowLoadin
                     size='lg'
                     className='bd-shelf-btn'
                     onClick={handleAddToShelf}
+                    disabled={isAuthenticated && (isInShelf === null || isAdding)}
                 >
-                    <BookmarkPlus size={18} />
-                    {isAuthenticated ? 'Go to the Web App' : 'Sign in to Add'}
+                    {isInShelf ? <BookOpenCheck size={18} /> : <BookmarkPlus size={18} />}
+                    {shelfButtonLabel}
                 </Button>
+                {showShelfNote && (
+                    <p className='bd-shelf-note'>
+                        Add this book to your shelf to read it anytime in the Novel eShelf app.
+                    </p>
+                )}
+                {shelfError && <p className='bd-shelf-note bd-shelf-note--error'>{shelfError}</p>}
             </div>
         </div>
     )

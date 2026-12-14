@@ -487,6 +487,24 @@
     transform: scale(0.97);
 }
 
+.bd-shelf-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Note under the shelf button (E/X books, add errors) */
+.bd-shelf-note {
+    max-width: 220px;
+    margin: 0.6rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+}
+
+.bd-shelf-note--error {
+    color: var(--accent-coral, #e05555);
+}
+
 
 
 .bd-author-row {

@@ -6,6 +6,7 @@ import UpdateAuthorProfile from "../../components/ProfileComponents/UpdateAuthor
 import UpdateFreeAuthorProfile from "../../components/ProfileComponents/UpdateFreeAuthorProfile"
 import UpdateModeratorProfile from '../../components/ProfileComponents/UpdateModeratorProfile'
 import UpdateAdminProfile from '../../components/ProfileComponents/UpdateAdminProfile'
+import DeleteAccountSection from '../../components/ProfileComponents/DeleteAccountSection'
 
 export default function UpdateProfile() {
 
@@ -14,16 +15,29 @@ export default function UpdateProfile() {
 
     if (!user) return <p>Loading...</p>
 
+    let form
     switch(currentRole) {
         case 'admin':
-            return <UpdateAdminProfile />
+            form = <UpdateAdminProfile />
+            break
         case 'moderator':
-            return <UpdateModeratorProfile />
+            form = <UpdateModeratorProfile />
+            break
         case 'author':
-            return <UpdateAuthorProfile />
+            form = <UpdateAuthorProfile />
+            break
         case 'free_author':
-            return <UpdateFreeAuthorProfile />
+            form = <UpdateFreeAuthorProfile />
+            break
         default:
-            return <UpdateReaderProfile />
+            form = <UpdateReaderProfile />
     }
+
+    // Account deletion sits under every role's profile form.
+    return (
+        <>
+            {form}
+            <DeleteAccountSection />
+        </>
+    )
 }

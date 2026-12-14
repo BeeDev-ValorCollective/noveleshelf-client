@@ -16,6 +16,7 @@ export const ENDPOINTS = {
     verifyEmail: (token) => `auth/verify-email/?token=${token}`,
     resendVerification: 'auth/resend-verification/',
     forgotPassword: 'auth/forgot-password/',
+    requestReactivation: 'auth/request-reactivation/',
     resetPassword: 'auth/reset-password/',
     createHandoffToken: 'auth/create-handoff-token/',
     exchangeHandoffToken: 'auth/exchange-handoff-token/',
@@ -27,6 +28,8 @@ export const ENDPOINTS = {
     defaultRoleUpdate: 'user/default-role/update/',
     freeAuthorProfileUpdate: 'user/free-author-profile/update/',
     moderatorProfileUpdate: 'user/moderator-profile/update/',
+    deleteAccount: 'user/delete-account/',
+    authorExitRequest: 'user/author-exit-request/',
 
     // ─── Follow ───────────────────────────────────────────────────
     follow: {
@@ -55,6 +58,8 @@ export const ENDPOINTS = {
     authors: 'public/authors/',
     publicAuthorDetail: (username) => `public/authors/${username}/`,
     readerBookDetail: (id) => `books/reader/library/book/${id}/`,
+    // POST { book_id } adds a book to the reader's shelf
+    readerAddBook: 'books/reader/library/',
 
     // ─── Books — Author ───────────────────────────────────────────
     bookCreate: 'books/author/books/create/',
@@ -106,7 +111,14 @@ export const ENDPOINTS = {
     adminBookApprove: 'books/admin/books/approve/',
     adminBookRequestChanges: 'books/admin/books/request-changes/',
     adminBookReject: 'books/admin/books/reject/',
+    adminBookReports: 'books/admin/reports/',
+    adminBookReportUpdate: 'books/admin/reports/update/',
     adminListUsers: 'admin/users/list/',
+    adminDeactivateUser: 'admin/users/deactivate-user/',
+    adminReactivateUser: 'admin/users/reactivate-user/',
+    adminResendVerification: 'admin/users/resend-verification/',
+    adminReactivateAndVerify: 'admin/users/reactivate-and-verify/',
+    adminDeleteAccount: 'admin/users/delete-account/',
     adminUpgradeToAuthor: 'admin/users/author-upgrade/',
     adminUpgradeToAdmin: 'admin/users/admin-upgrade/',
     adminUpgradeToModerator: 'admin/users/moderator-upgrade/',

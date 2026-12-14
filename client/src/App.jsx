@@ -1,5 +1,5 @@
 import React, { Suspense, useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css'
 import { useAuthHandoffListener } from './hooks/useAuthHandoffListener';
 
@@ -7,6 +7,7 @@ import Header from './components/BaseComponents/Header'
 import Footer from './components/BaseComponents/Footer'
 import ProtectedRoute from './components/AuthComponents/ProtectedRoute';
 import VerificationBanner from './components/BaseComponents/VerificationBanner';
+import OpenInAppPrompt from './components/BaseComponents/OpenInAppPrompt';
 import MaintenanceNotice from './components/MaintenanceNotice'
 import useUser from './hooks/useUser'
 import ScrollToTop from './components/ScrollToTop'
@@ -28,6 +29,7 @@ const Unsubscribe = React.lazy(() => import('./views/Unsubscribe'))
 const ErrorPage = React.lazy(() => import('./views/ErrorPage'))
 const Privacy = React.lazy(() => import('./views/Privacy'))
 const Terms = React.lazy(() => import('./views/Terms'))
+const DeleteAccount = React.lazy(() => import('./views/DeleteAccount'))
 
 // Auth Pages
 const Login = React.lazy(() => import('./views/AuthViews/Login'))
@@ -62,6 +64,7 @@ const SetAuthorUsername = React.lazy(() => import('./views/AuthorViews/SetAuthor
 const AdminAuthorRequests = React.lazy(() => import('./views/AdminViews/AdminAuthorRequests'))
 const AdminBookApprovals = React.lazy(() => import('./views/AdminViews/AdminBookApprovals'))
 const AdminUserManagement = React.lazy(() => import('./views/AdminViews/AdminUserManagement'))
+const AdminReports = React.lazy(() => import('./views/AdminViews/AdminReports'))
 
 function App() {
   return (
@@ -118,6 +121,8 @@ function AppContent() {
           <Route path="/agreement/free-author" element={<FreeAuthorAgreement />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          {/* Public -- account deletion steps (Google Play Data safety link) */}
+          <Route path="/delete-account" element={<DeleteAccount />} />
           <Route path='/unsubscribe' element={<Unsubscribe />} />
           <Route path="/unauthorized" element={<ErrorPage type="unauthorized" />} />
           <Route path="*" element={<ErrorPage type="notFound" />} />
@@ -204,9 +209,16 @@ function AppContent() {
               <AdminAuthorRequests />
             </ProtectedRoute>
           } />
-          <Route path="/admin/book-approvals" element={
+          <Route path="/admin/books" element={
             <ProtectedRoute allowedRoles={['admin']}>
               <AdminBookApprovals />
+            </ProtectedRoute>
+          } />
+          {/* Old address for the Books page (was "Book Approvals") */}
+          <Route path="/admin/book-approvals" element={<Navigate to="/admin/books" replace />} />
+          <Route path="/admin/reports" element={
+            <ProtectedRoute allowedRoles={['admin']}>
+              <AdminReports />
             </ProtectedRoute>
           } />
           <Route path="/admin/users" element={
@@ -219,6 +231,8 @@ function AppContent() {
         </Routes>
       </main>
       <Footer />
+      {/* Phones: tap to open the Novel eShelf app (or web app) -- see sendToExpo */}
+      <OpenInAppPrompt />
 
       <Suspense>
         {modal === 'login' && (

@@ -46,6 +46,57 @@
     box-sizing: border-box;
 }
 
+/* Admin search (AdminSearchBar.jsx) -- matches the library search
+   (library-search.css) and sits on its own full-width row, so the dropdowns
+   share the row below instead of the last one wrapping onto a row by itself. */
+.admin-search-bar {
+    flex: 1 1 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1a1c2e;
+    /* Same background + border as the admin dropdowns (see ADMIN DROPDOWN
+       VISIBILITY FIX below), not the library's purple. */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+}
+
+.admin-search-icon {
+    /* Text + icons match the admin dropdowns (white), not the library's purple */
+    color: rgba(255, 255, 255, 0.7);
+    flex-shrink: 0;
+}
+
+.admin-search-input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.admin-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.admin-search-clear {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    display: flex;
+    padding: 0;
+}
+
+.admin-search-clear:hover {
+    color: #ffffff;
+}
+
 /* ==========================================================================
     MAIN TWO-COLUMN GRID LAYOUT
    ========================================================================== */
@@ -277,6 +328,51 @@
     box-sizing: border-box;
 }
 
+/* Reports page (BookReportDetail.jsx) */
+.report-guidance {
+    background: rgba(104, 185, 185, 0.08);
+    border: 1px solid rgba(104, 185, 185, 0.3);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+}
+
+.report-guidance h3 {
+    margin: 0;
+}
+
+.report-guidance-steps,
+.report-guidance-general ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-primary, rgba(255, 255, 255, 0.85));
+}
+
+.report-guidance-steps li,
+.report-guidance-general li {
+    margin-bottom: 0.35rem;
+}
+
+.report-guidance-general summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+    margin-bottom: 0.4rem;
+}
+
+.report-rerate {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.report-rerate .bff-select {
+    flex: 1;
+    min-width: 160px;
+}
+
 .book-approval-actions button,
 .admin-detail-actions button {
     flex: 1 1 0;
@@ -289,6 +385,43 @@
     align-items: center;
     justify-content: center;
 }
+
+
+/* ==========================================================================
+   ADMIN DROPDOWN VISIBILITY FIX
+   Applies to Book Approvals and Author Requests
+   ========================================================================== */
+
+.admin-page select,
+.admin-page .bff-select {
+    background-color: #1a1c2e;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    color-scheme: dark;
+}
+
+/* Dropdown menu options */
+.admin-page select option,
+.admin-page .bff-select option {
+    background-color: #1a1c2e;
+    color: #ffffff;
+}
+
+/* Dropdown focus styling */
+.admin-page select:focus,
+.admin-page .bff-select:focus {
+    border-color: #e05555;
+    outline: none;
+}
+
+/* Disabled dropdowns */
+.admin-page select:disabled,
+.admin-page .bff-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 
 /* ==========================================================================
     BREAKPOINTS & MEDIA QUERIES
@@ -359,3 +492,4 @@
         font-size: 0.8rem;
     }
 }
+
