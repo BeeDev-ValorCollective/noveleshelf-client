@@ -31,6 +31,34 @@ export const platformFaq = [
         ]
     },
     {
+        // Apps vs website libraries + shelf everywhere. Keep the wording
+        // neutral (no app-store specifics) -- see booksApp/platform_filters.py.
+        sectionId: "platform-apps-shelf",
+        sectionTitle: "Apps, Web App & Your Shelf",
+        items: [
+            {
+                id: "apps-shelf-1",
+                question: "Where can I read on Novel eShelf?",
+                answer: "You can read in the Novel eShelf mobile app or in our web app at app.noveleshelf.com, and browse our library here on noveleshelf.com. You use the same account everywhere."
+            },
+            {
+                id: "apps-shelf-2",
+                question: "Is the library the same in the app and on the website?",
+                answer: "Our website and web app show our full library. The library in our mobile apps may not list every title. Any book on your shelf can be read from your shelf in every version of Novel eShelf, no matter where you added it."
+            },
+            {
+                id: "apps-shelf-3",
+                question: "How do I add a book I can't find in the app?",
+                answer: "Find the book in the library on noveleshelf.com or in the web app, sign in, and select Add to Shelf. It will be on your shelf the next time you open the app."
+            },
+            {
+                id: "apps-shelf-4",
+                question: "Does my shelf sync between devices?",
+                answer: "Yes. Your shelf, reading progress, unlocked chapters and wallet belong to your account, not your device, so they're the same on your phone, tablet and computer."
+            },
+        ]
+    },
+    {
         sectionId: "business-trust",
         sectionTitle: "Business & Trust",
         items: [

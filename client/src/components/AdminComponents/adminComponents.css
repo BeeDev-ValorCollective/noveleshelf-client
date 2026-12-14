@@ -328,6 +328,51 @@
     box-sizing: border-box;
 }
 
+/* Reports page (BookReportDetail.jsx) */
+.report-guidance {
+    background: rgba(104, 185, 185, 0.08);
+    border: 1px solid rgba(104, 185, 185, 0.3);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+}
+
+.report-guidance h3 {
+    margin: 0;
+}
+
+.report-guidance-steps,
+.report-guidance-general ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-primary, rgba(255, 255, 255, 0.85));
+}
+
+.report-guidance-steps li,
+.report-guidance-general li {
+    margin-bottom: 0.35rem;
+}
+
+.report-guidance-general summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+    margin-bottom: 0.4rem;
+}
+
+.report-rerate {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.report-rerate .bff-select {
+    flex: 1;
+    min-width: 160px;
+}
+
 .book-approval-actions button,
 .admin-detail-actions button {
     flex: 1 1 0;

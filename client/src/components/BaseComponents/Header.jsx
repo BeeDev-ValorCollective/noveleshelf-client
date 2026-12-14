@@ -68,6 +68,7 @@ export default function Header({ onLoginClick, onSignupClick }) {
                         <Link to="/admin/users" onClick={() => setMenuOpen(false)}>User Management</Link>
                         <Link to="/admin/author-requests" onClick={() => setMenuOpen(false)}>Author Requests</Link>
                         <Link to="/admin/books" onClick={() => setMenuOpen(false)}>Books</Link>
+                        <Link to="/admin/reports" onClick={() => setMenuOpen(false)}>Reports</Link>
                             <a
                                 href={DJANGO_ADMIN_URL}
                                 target="_blank"
@@ -248,6 +249,7 @@ export default function Header({ onLoginClick, onSignupClick }) {
                                         <Link to="/admin/users" onClick={() => setMobileNavOpen(false)}>User Management</Link>
                                         <Link to="/admin/author-requests" onClick={() => setMobileNavOpen(false)}>Author Requests</Link>
                                         <Link to="/admin/books" onClick={() => setMobileNavOpen(false)}>Books</Link>
+                                        <Link to="/admin/reports" onClick={() => setMobileNavOpen(false)}>Reports</Link>
                                             <a
                                                 href={DJANGO_ADMIN_URL}
                                                 target="_blank"

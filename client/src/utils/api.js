@@ -58,6 +58,8 @@ export const ENDPOINTS = {
     authors: 'public/authors/',
     publicAuthorDetail: (username) => `public/authors/${username}/`,
     readerBookDetail: (id) => `books/reader/library/book/${id}/`,
+    // POST { book_id } adds a book to the reader's shelf
+    readerAddBook: 'books/reader/library/',
 
     // ─── Books — Author ───────────────────────────────────────────
     bookCreate: 'books/author/books/create/',
@@ -109,6 +111,8 @@ export const ENDPOINTS = {
     adminBookApprove: 'books/admin/books/approve/',
     adminBookRequestChanges: 'books/admin/books/request-changes/',
     adminBookReject: 'books/admin/books/reject/',
+    adminBookReports: 'books/admin/reports/',
+    adminBookReportUpdate: 'books/admin/reports/update/',
     adminListUsers: 'admin/users/list/',
     adminDeactivateUser: 'admin/users/deactivate-user/',
     adminReactivateUser: 'admin/users/reactivate-user/',

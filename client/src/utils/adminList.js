@@ -17,6 +17,13 @@ export const REQUEST_SORT_OPTIONS = [
     { value: 'za', label: 'Email Z–A' },
 ]
 
+export const REPORT_SORT_OPTIONS = [
+    { value: 'newest', label: 'Newest' },
+    { value: 'oldest', label: 'Oldest' },
+    { value: 'az', label: 'Book A–Z' },
+    { value: 'za', label: 'Book Z–A' },
+]
+
 export const BOOK_SORT_OPTIONS = [
     { value: 'newest', label: 'Newest' },
     { value: 'oldest', label: 'Oldest' },

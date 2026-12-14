@@ -85,7 +85,7 @@ export default function LibraryBookModal({ book, onClose, backTo = '/library' })
                         </Button>
 
                         <p className='library-modal-coming-soon'>
-                            Love what you see? The Novel eShelf app is coming soon — <em>{book.title}</em> will be waiting for you.
+                            Love what you see? The Novel eShelf web app is live — <em>{book.title}</em> will be waiting for you.
                         </p>
                     </div>
                 </div>

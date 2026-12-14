@@ -64,6 +64,7 @@ const SetAuthorUsername = React.lazy(() => import('./views/AuthorViews/SetAuthor
 const AdminAuthorRequests = React.lazy(() => import('./views/AdminViews/AdminAuthorRequests'))
 const AdminBookApprovals = React.lazy(() => import('./views/AdminViews/AdminBookApprovals'))
 const AdminUserManagement = React.lazy(() => import('./views/AdminViews/AdminUserManagement'))
+const AdminReports = React.lazy(() => import('./views/AdminViews/AdminReports'))
 
 function App() {
   return (
@@ -215,6 +216,11 @@ function AppContent() {
           } />
           {/* Old address for the Books page (was "Book Approvals") */}
           <Route path="/admin/book-approvals" element={<Navigate to="/admin/books" replace />} />
+          <Route path="/admin/reports" element={
+            <ProtectedRoute allowedRoles={['admin']}>
+              <AdminReports />
+            </ProtectedRoute>
+          } />
           <Route path="/admin/users" element={
             <ProtectedRoute allowedRoles={['admin']}>
               <AdminUserManagement />

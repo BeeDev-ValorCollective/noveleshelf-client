@@ -29,6 +29,9 @@ export default function LibraryFilterPanel({
                         key={item.id}
                         variant='secondary'
                         size='sm'
+                        // Selected chip gets the coral style (library-search.css)
+                        className={pendingFilters[filterKey] === item.id ? 'library-filter-chip--active' : ''}
+                        aria-pressed={pendingFilters[filterKey] === item.id}
                         onClick={() => toggleChip(filterKey, item.id)}
                     >
                         {item[labelKey]}

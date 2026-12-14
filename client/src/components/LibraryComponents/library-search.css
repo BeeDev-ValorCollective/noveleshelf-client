@@ -205,7 +205,11 @@
     border-color: var(--accent-teal);
 }
 
-.library-filter-chip--active {
+/* .btn prefix: the chips are <Button variant='secondary'>, so this needs to
+   outrank .btn-secondary (Button.css) to show. */
+.library-filter-chip--active,
+.btn.library-filter-chip--active,
+.btn.library-filter-chip--active:hover:not(:disabled) {
     background: var(--accent-coral);
     border-color: var(--accent-coral);
     color: #100d1e;
